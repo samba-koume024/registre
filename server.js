@@ -160,25 +160,14 @@ function exigerBureauOuAdministrateur(req, res, next) {
 
 const normaliserFonction = t => String(t ?? "").trim().toLowerCase();
 
-// Rôle appliqué quand aucun rôle n'a été attribué : « Bureau » pour un membre
-// qui occupe une fonction du bureau, sinon « Membre ».
+// Rôle appliqué quand aucun rôle n'a été attribué : le rôle de base « Membre ».
 async function roleParDefaut(idMembre) {
-  let dansLeBureau = false;
-
-  const { data: postes } = await supabase
-    .from("fonctions_bureau").select("id").eq("membre_id", idMembre).limit(1);
-  if (postes && postes.length) dansLeBureau = true;
-
-  if (!dansLeBureau) {
-    const { data: ancien } = await supabase
-      .from("bureau_membres").select("membre_id").eq("membre_id", idMembre).limit(1);
-    if (ancien && ancien.length) dansLeBureau = true;
-  }
-
+  // Aucun rôle supplémentaire n'est donné automatiquement : un membre sans rôle
+  // attribué reçoit seulement le rôle de base « Membre ». Le rôle « Bureau » et
+  // les autres rôles doivent être attribués par l'administrateur.
   const { data: roles } = await supabase.from("rf_roles").select("id, nom");
-  const nomCherche = dansLeBureau ? "bureau" : "membre";
   const trouve = (roles || []).find(
-    r => String(r.nom).trim().toLowerCase() === nomCherche
+    r => String(r.nom).trim().toLowerCase() === "membre"
   );
   return trouve ? trouve.id : null;
 }
@@ -2222,7 +2211,7 @@ app.get("/api/membres/:id/permissions", exigerAdministrateur, async (req, res) =
 
       return {
         ...permission,
-        autorisation_role: autorisationRole || idsFonction.includes(permission.id),
+        autorisation_role: autorisationRole,
         autorisation_fonction: idsFonction.includes(permission.id),
         decision_individuelle: decision,
         autorisee: decision
@@ -2231,7 +2220,7 @@ app.get("/api/membres/:id/permissions", exigerAdministrateur, async (req, res) =
       };
     });
 
-    res.json({ succes: true, membre, role, permissions: droits });
+    res.json({ succes: true, membre, role, role_attribue: Boolean(attribution), permissions: droits });
   } catch (erreur) {
     console.error(erreur);
     reponseErreur(res, "Erreur serveur.", 500);
@@ -3840,6 +3829,124 @@ app.get("/api/rapport-activites", exigerUneDes(["rapports.voir", "supervisions.v
   } catch (erreur) {
     console.error(erreur);
     reponseErreur(res, "Impossible de préparer le rapport des activités.", 500);
+  }
+});
+
+// ======================================================
+// 22 novodecies. VUE D'ENSEMBLE DES ACCÈS (qui a accès à quoi, et pourquoi)
+// ======================================================
+
+function calculerAcces(d) {
+  const idParCode = new Map(d.permissions.map(p => [p.code, p.id]));
+  const nomRoles = new Map(d.roles.map(r => [String(r.id), r.nom]));
+  const roleBase = d.roles.find(r => String(r.nom).trim().toLowerCase() === "membre");
+
+  const droitsRole = new Map();
+  d.liensRole.forEach(l => {
+    const cle = String(l.role_id);
+    if (!droitsRole.has(cle)) droitsRole.set(cle, new Set());
+    droitsRole.get(cle).add(String(l.permission_id));
+  });
+  const droitsFonction = new Map();
+  d.liensFonction.forEach(l => {
+    const cle = normaliserFonction(l.fonction);
+    if (!droitsFonction.has(cle)) droitsFonction.set(cle, new Set());
+    droitsFonction.get(cle).add(String(l.permission_id));
+  });
+
+  const promus = new Set(d.promus.map(p => String(p.membre_id)));
+  const resultat = [];
+
+  for (const m of d.membres) {
+    const id = String(m.id);
+    const attribution = d.membreRoles.find(r => String(r.membre_id) === id);
+    const roleId = attribution ? attribution.role_id : (roleBase ? roleBase.id : null);
+    const nomRole = roleId ? nomRoles.get(String(roleId)) : null;
+    const fonctions = d.fonctionsBureau.filter(f => String(f.membre_id) === id).map(f => f.fonction).filter(Boolean);
+    const exceptions = d.exceptions.filter(e => String(e.membre_id) === id);
+
+    const sources = new Map();
+    const ajouter = (pid, texte) => {
+      const cle = String(pid);
+      if (!sources.has(cle)) sources.set(cle, []);
+      if (!sources.get(cle).includes(texte)) sources.get(cle).push(texte);
+    };
+
+    (droitsRole.get(String(roleId)) || new Set()).forEach(pid =>
+      ajouter(pid, attribution ? `Rôle ${nomRole}` : `Rôle ${nomRole} (par défaut)`));
+    fonctions.forEach(f => (droitsFonction.get(normaliserFonction(f)) || new Set())
+      .forEach(pid => ajouter(pid, `Fonction ${f}`)));
+
+    const refusees = new Set();
+    exceptions.forEach(e => {
+      if (e.decision === "autoriser") ajouter(e.permission_id, "Autorisé individuellement");
+      if (e.decision === "refuser") refusees.add(String(e.permission_id));
+    });
+
+    const acces = [];
+    for (const p of d.permissions) {
+      const pid = String(p.id);
+      let liste = refusees.has(pid) ? [] : [...(sources.get(pid) || [])];
+
+      for (const ancien of (PERMISSIONS_EQUIVALENTES_INVERSES[p.code] || [])) {
+        const pidAncien = idParCode.get(ancien);
+        if (pidAncien === undefined || refusees.has(String(pidAncien))) continue;
+        (sources.get(String(pidAncien)) || []).forEach(t => liste.push(`Équivalence de ${ancien} (${t})`));
+      }
+      if (liste.length) acces.push({ code: p.code, nom: p.nom || p.code, sources: liste });
+    }
+
+    const administrateur = promus.has(id);
+    const accesApplication = administrateur || acces.some(a => CODES_GESTION.includes(a.code));
+
+    if (administrateur || attribution || fonctions.length || exceptions.length || accesApplication) {
+      resultat.push({
+        membre_id: id,
+        nom: `${m.prenom} ${m.nom}`,
+        administrateur,
+        role: nomRole ? { nom: nomRole, attribue: Boolean(attribution) } : null,
+        fonctions,
+        acces_application: accesApplication,
+        acces
+      });
+    }
+  }
+  return resultat.sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+}
+
+const PERMISSIONS_EQUIVALENTES_INVERSES = {};
+Object.entries(PERMISSIONS_EQUIVALENTES).forEach(([nouveau, anciens]) => {
+  PERMISSIONS_EQUIVALENTES_INVERSES[nouveau] = anciens;
+});
+
+app.get("/api/audit-acces", exigerAdministrateur, async (req, res) => {
+  try {
+    const lire = async (table, colonnes) => {
+      const { data, error } = await supabase.from(table).select(colonnes);
+      if (error) throw error;
+      return data || [];
+    };
+    const [membres, permissions, roles, liensRole, membreRoles, exceptions, liensFonction, fonctionsBureau, promus] =
+      await Promise.all([
+        lire("membres", "id, prenom, nom"),
+        lire("rf_permissions", "id, code, nom"),
+        lire("rf_roles", "id, nom"),
+        lire("rf_role_permissions", "role_id, permission_id"),
+        lire("rf_membre_roles", "membre_id, role_id"),
+        lire("rf_membre_permissions", "membre_id, permission_id, decision"),
+        lire("rf_fonction_permissions", "fonction, permission_id"),
+        lire("fonctions_bureau", "membre_id, fonction"),
+        lire("rf_membres_administrateurs", "membre_id")
+      ]);
+
+    res.json({
+      succes: true,
+      membres: calculerAcces({ membres, permissions, roles, liensRole, membreRoles, exceptions,
+        liensFonction, fonctionsBureau, promus })
+    });
+  } catch (erreur) {
+    console.error(erreur);
+    reponseErreur(res, "Impossible de calculer la vue d'ensemble des accès.", 500);
   }
 });
 

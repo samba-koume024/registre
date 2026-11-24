@@ -66,6 +66,31 @@
             <button type="button" id="creer-role">Créer</button></div>`;
     }
 
+    function htmlAudit() {
+        return `<div class="content-card"><h3>Vue d'ensemble des accès</h3>
+            <p>Voir quels membres ont accès à quoi, et pourquoi : rôle, fonction du bureau, autorisation individuelle ou équivalence avec une ancienne permission.</p>
+            <button type="button" id="audit-charger">Afficher qui a accès à quoi</button>
+            <div id="audit-zone"></div></div>`;
+    }
+
+    async function afficherAudit() {
+        const zoneAudit = document.getElementById("audit-zone");
+        zoneAudit.textContent = "Chargement...";
+        try {
+            const d = await api("/api/audit-acces");
+            if (!d.membres.length) { zoneAudit.innerHTML = "<p>Aucun membre n'a de droit particulier.</p>"; return; }
+            zoneAudit.innerHTML = `<div class="table-container"><table>
+                <thead><tr><th>Membre</th><th>Rôle</th><th>Fonction</th><th>Application</th><th>Accès et origine</th></tr></thead>
+                <tbody>${d.membres.map(m => `<tr>
+                    <td><strong>${esc(m.nom)}</strong>${m.administrateur ? ' <span class="pt-badge">Administrateur</span>' : ""}</td>
+                    <td>${m.role ? esc(m.role.nom) + (m.role.attribue ? "" : " <small>(par défaut)</small>") : "—"}</td>
+                    <td>${m.fonctions.length ? esc(m.fonctions.join(", ")) : "—"}</td>
+                    <td>${m.acces_application ? "Oui" : "Non"}</td>
+                    <td>${m.acces.length ? m.acces.map(x => `<div><strong>${esc(x.nom)}</strong> <small>← ${esc(x.sources.join(" ; "))}</small></div>`).join("") : "—"}</td>
+                </tr>`).join("")}</tbody></table></div>`;
+        } catch (e) { zoneAudit.textContent = e.message; }
+    }
+
     function htmlMembre() {
         return `<div class="content-card"><h3>Rôle et permissions d'un membre</h3>
             <select id="acces-membre">${optionsMembres()}</select>
@@ -78,12 +103,14 @@
         const d = await api(`/api/membres/${encodeURIComponent(id)}/permissions`);
         const roleActuel = d.role ? d.role.id : "";
         cible.innerHTML = `
+            ${d.role_attribue === false ? `<p><small>Aucun rôle n'a été attribué à ce membre : il reçoit seulement le rôle de base « ${esc(d.role ? d.role.nom : "Membre")} ».</small></p>` : ""}
             <p>Rôle : <select id="acces-role-membre"><option value="">Choisir un rôle</option>
             ${roles.map(r => `<option value="${esc(r.id)}" ${r.id === roleActuel ? "selected" : ""}>${esc(r.nom)}</option>`).join("")}
             </select> <button type="button" id="acces-donner-role">Attribuer</button></p>
-            <table><thead><tr><th>Permission</th><th>Selon le rôle</th><th>Décision individuelle</th></tr></thead><tbody>
+            <table><thead><tr><th>Permission</th><th>Selon le rôle</th><th>Selon la fonction</th><th>Décision individuelle</th></tr></thead><tbody>
             ${d.permissions.map(p => `<tr><td>${esc(p.nom || p.code)}</td>
                 <td>${p.autorisation_role ? "Autorisé" : "Non"}</td>
+                <td>${p.autorisation_fonction ? "Autorisé" : "Non"}</td>
                 <td><select data-perm="${esc(p.id)}">
                     <option value="">Suivre le rôle</option>
                     <option value="autoriser" ${p.decision_individuelle === "autoriser" ? "selected" : ""}>Autoriser</option>
@@ -130,7 +157,7 @@
     function dessiner() {
         const conteneur = zone();
         if (!conteneur) return;
-        conteneur.innerHTML = htmlAdmins(admins) + htmlRoles() + htmlFonctions() + htmlMembre();
+        conteneur.innerHTML = htmlAdmins(admins) + htmlRoles() + htmlFonctions() + htmlMembre() + htmlAudit();
         brancher(conteneur);
     }
 
@@ -191,6 +218,7 @@
             agir(() => api("/api/fonctions-permissions", "PUT",
                 { fonction: b.dataset.permsFonction, permission_ids: ids }), "Permissions de la fonction enregistrées.");
         });
+        document.getElementById("audit-charger").onclick = afficherAudit;
         document.getElementById("acces-membre").onchange = e =>
             afficherMembre(e.target.value).catch(err => alert(err.message));
     }
