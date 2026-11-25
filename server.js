@@ -158,7 +158,10 @@ function exigerBureauOuAdministrateur(req, res, next) {
 // 5. SYSTEME DE PERMISSIONS DYNAMIQUES
 // ======================================================
 
-const normaliserFonction = t => String(t ?? "").trim().toLowerCase();
+// Comparaison des fonctions sans tenir compte des majuscules ni des accents
+// (« Président » et « president » sont la même fonction).
+const normaliserFonction = t => String(t ?? "").trim().toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 // Rôle appliqué quand aucun rôle n'a été attribué : le rôle de base « Membre ».
 async function roleParDefaut(idMembre) {
