@@ -3,11 +3,11 @@
 // - Les modifications faites hors ligne sont gardées sur l'appareil, affichées tout de suite,
 //   puis envoyées automatiquement dès que la connexion revient.
 // Changer le numéro de version ci-dessous force la mise à jour des fichiers en cache.
-const VERSION = "fogny-v12";
+const VERSION = "fogny-v13";
 const FICHIERS = [
     "/style.css", "/theme-pro.css", "/police.css", "/app.js", "/acces.js", "/pointages.js", "/supervisions.js",
     "/rapports.js", "/reunions.js", "/categories.js", "/programme-categories.js",
-    "/membres-liste.js", "/theme-sombre.js", "/entete.js", "/logo.jpg", "/niveaux.js", "/cours.js", "/membres-import.js", "/comptes.js", "/droits.js", "/profil.js", "/pwa.js", "/manifest.webmanifest",
+    "/membres-liste.js", "/theme-sombre.js", "/entete.js", "/logo.jpg", "/niveaux.js", "/cours.js", "/membres-import.js", "/comptes.js", "/fonctions-bureau.js", "/droits.js", "/profil.js", "/pwa.js", "/manifest.webmanifest",
     "/icons/icon-192.png", "/icons/icon-512.png"
 ];
 const BIBLIOTHEQUES = [

@@ -1503,6 +1503,12 @@ app.post(
         );
       }
 
+      // La fonction doit faire partie des choix proposés
+      const disponibles = await fonctionsDisponibles();
+      if (disponibles && !disponibles.has(normaliserFonction(fonction))) {
+        return reponseErreur(res, "Choisissez une fonction dans la liste proposée.");
+      }
+
       // Vérifier que le membre existe déjà
       const { data: membre, error: erreurMembre } = await supabase
         .from("membres")
@@ -2812,6 +2818,8 @@ app.get("/api/fonctions-permissions", exigerAdministrateur, async (req, res) => 
       return groupes.get(cle);
     };
     (postes || []).forEach(p => ajouter(p.fonction));
+    const { data: choix } = await supabase.from("rf_fonctions_liste").select("nom");
+    (choix || []).forEach(f => ajouter(f.nom));
     (liens || []).forEach(l => {
       const g = ajouter(l.fonction);
       if (g) g.permission_ids.push(l.permission_id);
@@ -3947,6 +3955,104 @@ app.get("/api/audit-acces", exigerAdministrateur, async (req, res) => {
   } catch (erreur) {
     console.error(erreur);
     reponseErreur(res, "Impossible de calculer la vue d'ensemble des accès.", 500);
+  }
+});
+
+// ======================================================
+// 22 vicies. LISTE DES FONCTIONS DU BUREAU (choix proposés)
+// ======================================================
+
+// Fonctions proposées = liste des choix + fonctions déjà attribuées.
+// Renvoie null si la liste n'est pas encore créée (le script SQL n'a pas été lancé).
+async function fonctionsDisponibles() {
+  const [{ data: liste, error: e1 }, { data: postes, error: e2 }] = await Promise.all([
+    supabase.from("rf_fonctions_liste").select("nom"),
+    supabase.from("fonctions_bureau").select("fonction")
+  ]);
+  if (e1 || e2) return null;
+  return new Set([
+    ...(liste || []).map(f => normaliserFonction(f.nom)),
+    ...(postes || []).map(p => normaliserFonction(p.fonction))
+  ].filter(Boolean));
+}
+
+app.get("/api/fonctions-liste", exigerUneDes(["bureau.gerer", "bureau.consulter"]), async (req, res) => {
+  try {
+    const [{ data: liste, error: e1 }, { data: postes, error: e2 }] = await Promise.all([
+      supabase.from("rf_fonctions_liste").select("nom, ordre"),
+      supabase.from("fonctions_bureau").select("fonction")
+    ]);
+    if (e1 || e2) throw e1 || e2;
+
+    const emploi = new Map();
+    (postes || []).forEach(p => {
+      const cle = normaliserFonction(p.fonction);
+      if (cle) emploi.set(cle, { nom: String(p.fonction).trim(), n: (emploi.get(cle) || { n: 0 }).n + 1 });
+    });
+
+    const resultat = new Map();
+    (liste || []).forEach(f => resultat.set(normaliserFonction(f.nom),
+      { nom: f.nom, ordre: f.ordre, dans_liste: true, nb_membres: (emploi.get(normaliserFonction(f.nom)) || { n: 0 }).n }));
+    emploi.forEach((v, cle) => {
+      if (!resultat.has(cle)) resultat.set(cle, { nom: v.nom, ordre: 999, dans_liste: false, nb_membres: v.n });
+    });
+
+    res.json({
+      succes: true,
+      fonctions: [...resultat.values()].sort((a, b) => a.ordre - b.ordre || a.nom.localeCompare(b.nom, "fr"))
+    });
+  } catch (erreur) {
+    console.error(erreur);
+    reponseErreur(res, "Impossible de charger la liste des fonctions.", 500);
+  }
+});
+
+app.post("/api/fonctions-liste", exigerPermission("bureau.gerer"), async (req, res) => {
+  try {
+    const nom = nettoyerTexte(req.body.nom).replace(/\s+/g, " ");
+    if (nom.length < 2 || nom.length > 60) {
+      return reponseErreur(res, "Le nom de la fonction doit contenir entre 2 et 60 caractères.");
+    }
+
+    const { data: existantes, error: e1 } = await supabase.from("rf_fonctions_liste").select("nom, ordre");
+    if (e1) throw e1;
+    if ((existantes || []).some(f => normaliserFonction(f.nom) === normaliserFonction(nom))) {
+      return reponseErreur(res, "Cette fonction existe déjà dans la liste.");
+    }
+
+    const ordre = Math.max(0, ...(existantes || []).map(f => f.ordre === 999 ? 0 : f.ordre)) + 1;
+    const { error } = await supabase.from("rf_fonctions_liste").insert({ nom, ordre });
+    if (error) throw error;
+    res.status(201).json({ succes: true, message: "Fonction ajoutée à la liste." });
+  } catch (erreur) {
+    console.error(erreur);
+    reponseErreur(res, "Impossible d'ajouter cette fonction.", 500);
+  }
+});
+
+app.delete("/api/fonctions-liste/:nom", exigerPermission("bureau.gerer"), async (req, res) => {
+  try {
+    const cible = normaliserFonction(decodeURIComponent(req.params.nom));
+    const [{ data: liste, error: e1 }, { data: postes, error: e2 }] = await Promise.all([
+      supabase.from("rf_fonctions_liste").select("nom"),
+      supabase.from("fonctions_bureau").select("fonction")
+    ]);
+    if (e1 || e2) throw e1 || e2;
+
+    const ligne = (liste || []).find(f => normaliserFonction(f.nom) === cible);
+    if (!ligne) return reponseErreur(res, "Cette fonction n'est pas dans la liste.", 404);
+
+    const nb = (postes || []).filter(p => normaliserFonction(p.fonction) === cible).length;
+    if (nb > 0) {
+      return reponseErreur(res, `Cette fonction est attribuée à ${nb} membre(s) : retirez-la d'abord de leur fiche.`);
+    }
+
+    const { error } = await supabase.from("rf_fonctions_liste").delete().eq("nom", ligne.nom);
+    if (error) throw error;
+    res.json({ succes: true, message: "Fonction retirée de la liste." });
+  } catch (erreur) {
+    console.error(erreur);
+    reponseErreur(res, "Impossible de retirer cette fonction.", 500);
   }
 });
 

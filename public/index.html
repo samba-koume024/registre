@@ -533,12 +533,9 @@
 
                         <div class="form-group">
                             <label for="bureau-fonction">Fonction dans le bureau</label>
-                            <input
-                                type="text"
-                                id="bureau-fonction"
-                                placeholder="Exemple : Président, Secrétaire général..."
-                                required
-                            >
+                            <select id="bureau-fonction" required>
+                                <option value="">Chargement des fonctions...</option>
+                            </select>
                         </div>
 
                         <button type="submit" class="btn-primary">
@@ -546,6 +543,16 @@
                         </button>
 
                     </form>
+                </div>
+
+                <div class="content-card">
+                    <h3>Fonctions disponibles</h3>
+                    <p><small>Ce sont les choix proposés quand vous attribuez une fonction à un membre.</small></p>
+                    <div id="liste-fonctions-disponibles">Chargement...</div>
+                    <p class="fb-gerer">
+                        <input id="nouvelle-fonction-liste" placeholder="Nouvelle fonction (ex. Chargé de la formation)">
+                        <button type="button" id="ajouter-fonction-liste" class="primary-button">Ajouter à la liste</button>
+                    </p>
                 </div>
 
                 <div class="content-card">
@@ -742,6 +749,7 @@
     <script src="membres-import.js"></script>
     <script src="cours.js"></script>
     <script src="comptes.js"></script>
+    <script src="fonctions-bureau.js"></script>
     <script src="droits.js"></script>
     <script src="profil.js"></script>
     <script src="pwa.js"></script>
