@@ -1530,3 +1530,35 @@ body,
 .main-content .section-description {
     color: #D4AF37 !important;
 }
+
+/* CASES ET CARTES DOREES */
+
+.stat-card,
+.form-card,
+.content-card,
+.container,
+.graphique-container,
+.stats-fonctions,
+.topbar-badge {
+    background: #D4AF37 !important;
+    color: #000000 !important;
+    border: 1px solid #b89625;
+}
+
+/* Textes à l'intérieur des cases */
+.stat-card h3,
+.stat-card p,
+.form-card h3,
+.form-card label,
+.content-card h2,
+.content-card h3 {
+    color: #000000 !important;
+}
+
+/* Champs de saisie : garder le fond blanc */
+input,
+select,
+textarea {
+    background: #ffffff !important;
+    color: #000000 !important;
+}
