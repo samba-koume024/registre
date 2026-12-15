@@ -7,8 +7,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #000000;
-    color: #f3e9c6;
+    background: #f1f5f9;
+    color: #1e293b;
     padding: 30px 15px;
 }
 
@@ -16,20 +16,20 @@ body {
     max-width: 600px;
     margin: 0 auto;
     padding: 30px;
-    background: #000000;
+    background: #ffffff;
     border-radius: 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 h1 {
     text-align: center;
-    color: #f5d76e;
+    color: #166534;
     margin-bottom: 10px;
 }
 
 .subtitle {
     text-align: center;
-    color: #f3e9c6;
+    color: #64748b;
     margin-bottom: 30px;
 }
 
@@ -47,11 +47,10 @@ input,
 select {
     width: 100%;
     padding: 12px;
-    border: 1px solid #3a3010;
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-size: 16px;
-    background: #000000;
-    color: #f3e9c6;
+    background: #fff;
 }
 
 input:focus,
@@ -93,7 +92,7 @@ button:hover {
 }
 
 .liste-membres h2 {
-    color: #f5d76e;
+    color: #166534;
     margin-bottom: 20px;
 }
 
@@ -105,13 +104,13 @@ button:hover {
 table {
     width: 100%;
     border-collapse: collapse;
-    background: #000000;
+    background: white;
 }
 
 th,
 td {
     padding: 12px;
-    border: 1px solid #3a3010;
+    border: 1px solid #e2e8f0;
     text-align: left;
     white-space: nowrap;
 }
@@ -122,7 +121,7 @@ th {
 }
 
 tbody tr:nth-child(even) {
-    background: #0d0d0d;
+    background: #f8fafc;
 }
 
 .recherche-membres {
@@ -132,10 +131,9 @@ tbody tr:nth-child(even) {
 .recherche-membres input {
     width: 100%;
     padding: 12px;
-    border: 1px solid #3a3010;
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-size: 16px;
-    color: #f3e9c6;
 }
 
 /* Boutons d'action compacts dans le tableau */
@@ -167,7 +165,7 @@ td:last-child {
 }
 
 .stat-card {
-    background: #000000;
+    background: white;
     border-left: 5px solid #16a34a;
     border-radius: 8px;
     padding: 18px;
@@ -177,7 +175,7 @@ td:last-child {
 .stat-card h3 {
     font-size: 14px;
     margin: 0 0 12px;
-    color: #f3e9c6;
+    color: #555;
 }
 
 .stat-card p {
@@ -188,7 +186,7 @@ td:last-child {
 }
 
 .stats-fonctions {
-    background: #000000;
+    background: white;
     padding: 18px;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -206,7 +204,7 @@ td:last-child {
 
 /* Graphique de répartition par sexe */
 .graphique-container {
-    background: #000000;
+    background: white;
     padding: 20px;
     margin: 20px 0;
     border-radius: 8px;
@@ -216,7 +214,7 @@ td:last-child {
 .graphique-container h3 {
     margin-top: 0;
     margin-bottom: 20px;
-    color: #f3e9c6;
+    color: #333;
 }
 
 .graphique-camembert {
@@ -256,8 +254,8 @@ td:last-child {
 }
 
 .form-card {
-    background: #000000;
-    border: 1px solid #3a3010;
+    background: #ffffff;
+    border: 1px solid #e5eae6;
     border-radius: 16px;
     padding: 28px;
     box-shadow: 0 4px 18px rgba(20, 60, 35, 0.04);
@@ -269,7 +267,7 @@ td:last-child {
     gap: 15px;
     margin-bottom: 28px;
     padding-bottom: 18px;
-    border-bottom: 1px solid #3a3010;
+    border-bottom: 1px solid #edf1ee;
 }
 
 .form-card-icon {
@@ -279,7 +277,7 @@ td:last-child {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #000000;
+    background: #e8f5ec;
     color: #168044;
     border-radius: 12px;
     font-size: 16px;
@@ -288,7 +286,7 @@ td:last-child {
 
 .form-card-heading h3 {
     margin: 0 0 5px;
-    color: #f3e9c6;
+    color: #183b29;
     font-size: 18px;
 }
 
@@ -315,7 +313,7 @@ td:last-child {
 }
 
 .formulaire-pro .form-group label {
-    color: #f3e9c6;
+    color: #344b3c;
     font-size: 14px;
     font-weight: 650;
 }
@@ -325,10 +323,10 @@ td:last-child {
     width: 100%;
     min-height: 48px;
     padding: 12px 15px;
-    border: 1px solid #3a3010;
+    border: 1px solid #dce5de;
     border-radius: 9px;
-    background: #000000;
-    color: #f3e9c6;
+    background: #fbfdfb;
+    color: #263b2d;
     font-size: 14px;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
@@ -338,7 +336,7 @@ td:last-child {
 .formulaire-pro select:focus {
     border-color: #168044;
     box-shadow: 0 0 0 3px rgba(22, 128, 68, 0.10);
-    background: #000000;
+    background: #ffffff;
 }
 
 .formulaire-pro input::placeholder {
@@ -377,13 +375,13 @@ td:last-child {
 }
 
 .form-actions-pro .secondary-button {
-    background: #000000;
-    color: #f3e9c6;
-    border: 1px solid #3a3010;
+    background: #ffffff;
+    color: #526357;
+    border: 1px solid #dce5de;
 }
 
 .form-actions-pro .secondary-button:hover {
-    background: #1f1a07;
+    background: #f3f7f4;
 }
 
 #message {
@@ -449,8 +447,8 @@ td:last-child {
 
 body {
     margin: 0;
-    background: #000000;
-    color: #f3e9c6;
+    background: #f4f7f5;
+    color: #26372d;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -468,8 +466,8 @@ body {
     top: 0;
     align-self: flex-start;
     height: 100vh;
-    background: #d4af37;
-    color: #1a1400;
+    background: #123d2a;
+    color: white;
     padding: 28px 18px;
     display: flex;
     flex-direction: column;
@@ -501,12 +499,12 @@ overflow-y: auto;
 .brand h2 {
     margin: 0;
     font-size: 19px;
-    color: #1a1400;
+    color: white;
 }
 
 .brand p {
     margin: 4px 0 0;
-    color: #4d3c07;
+    color: #c2d8ca;
     font-size: 12px;
 }
 
@@ -522,7 +520,7 @@ overflow-y: auto;
     gap: 12px;
     padding: 13px 14px;
     border-radius: 9px;
-    color: #2b2100;
+    color: #dce9e0;
     text-decoration: none;
     font-size: 14px;
     transition: 0.2s;
@@ -530,13 +528,13 @@ overflow-y: auto;
 
 .sidebar-nav .nav-link:hover,
 .sidebar-nav .nav-link.active {
-    background: #b8921f;
-    color: #2b2100;
+    background: #216341;
+    color: white;
 }
 
 .sidebar-footer {
     margin-top: auto;
-    color: #4d3c07;
+    color: #c2d8ca;
     font-size: 13px;
     padding: 15px 5px;
 }
@@ -558,13 +556,13 @@ overflow-y: auto;
     gap: 15px;
     margin-bottom: 40px;
     padding-bottom: 22px;
-    border-bottom: 1px solid #3a3010;
+    border-bottom: 1px solid #e2eae4;
 }
 
 .topbar h1 {
     margin: 5px 0 0;
     font-size: 27px;
-    color: #f5d76e;
+    color: #183e2b;
 }
 
 .topbar-label,
@@ -577,8 +575,8 @@ overflow-y: auto;
 
 .topbar-badge {
     padding: 10px 15px;
-    background: #000000;
-    border: 1px solid #3a3010;
+    background: white;
+    border: 1px solid #e4ebe6;
     border-radius: 30px;
     font-size: 13px;
 }
@@ -599,7 +597,7 @@ overflow-y: auto;
 .section-heading h2 {
     margin: 5px 0;
     font-size: 23px;
-    color: #f5d76e;
+    color: #183e2b;
 }
 
 .section-description {
@@ -616,9 +614,9 @@ overflow-y: auto;
 
 .stat-card {
     padding: 23px;
-    border: 1px solid #3a3010;
+    border: 1px solid #e7eee9;
     border-radius: 13px;
-    background: #000000;
+    background: white;
     box-shadow: 0 5px 18px rgba(25, 65, 40, 0.05);
     transition: transform 0.2s;
 }
@@ -696,8 +694,8 @@ overflow-y: auto;
 ================================= */
 
 .liste-membres .content-card {
-    background: #000000;
-    border: 1px solid #3a3010;
+    background: #ffffff;
+    border: 1px solid #e7eee9;
     border-radius: 15px;
     padding: 22px;
     box-shadow: 0 5px 20px rgba(20, 60, 35, 0.05);
@@ -712,10 +710,10 @@ overflow-y: auto;
     max-width: 420px;
     min-height: 45px;
     padding: 12px 16px;
-    border: 1px solid #3a3010;
+    border: 1px solid #e0e9e3;
     border-radius: 9px;
     outline: none;
-    background: #000000;
+    background: #f9fbf9;
 }
 
 .recherche-membres input:focus {
@@ -726,7 +724,7 @@ overflow-y: auto;
 .table-container {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid #3a3010;
+    border: 1px solid #edf1ee;
     border-radius: 10px;
 }
 
@@ -734,17 +732,17 @@ overflow-y: auto;
     width: 100%;
     min-width: 850px;
     border-collapse: collapse;
-    background: #000000;
+    background: white;
 }
 
 .table-container thead {
-    background: #d4af37;
+    background: #edf5ef;
 }
 
 .table-container th {
     padding: 16px 13px;
     text-align: left;
-    color: #000000;
+    color: #294b36;
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
@@ -752,8 +750,8 @@ overflow-y: auto;
 
 .table-container td {
     padding: 15px 13px;
-    border-top: 1px solid #3a3010;
-    color: #f3e9c6;
+    border-top: 1px solid #edf1ee;
+    color: #46574c;
     font-size: 13px;
     white-space: nowrap;
 }
@@ -763,7 +761,7 @@ overflow-y: auto;
 }
 
 .table-container tbody tr:hover {
-    background: #1f1a07;
+    background: #f6faf7;
 }
 
 .member-id {
@@ -785,18 +783,18 @@ overflow-y: auto;
 }
 
 .badge-homme {
-    color: #000000;
-    background: #d4af37;
+    color: #1765b0;
+    background: #e2f0ff;
 }
 
 .badge-femme {
-    color: #d4af37;
-    background: #000000;
+    color: #c32b69;
+    background: #ffe4ef;
 }
 
 .badge-fonction {
-    color: #d4af37;
-    background: #000000;
+    color: #168044;
+    background: #def5e5;
     max-width: 160px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -821,11 +819,11 @@ overflow-y: auto;
 }
 
 .btn-modifier {
-    background: #d4af37;
+    background: #168044;
 }
 
 .btn-modifier:hover {
-    background: #b8921f;
+    background: #106536;
 }
 
 .btn-supprimer {
@@ -866,9 +864,9 @@ overflow-y: auto;
 .page-btn {
     width: 38px;
     height: 38px;
-    border: 1px solid #3a3010;
-    background: #d4af37;
-    color: #000000;
+    border: 1px solid #e1e9e3;
+    background: #f5f8f5;
+    color: #345440;
     border-radius: 8px;
     font-size: 23px;
     cursor: pointer;
@@ -1013,11 +1011,11 @@ overflow-y: auto;
 
 /* En-tête bleu clair au lieu du vert */
 .table-container thead {
-    background: #d4af37 !important;
+    background: #eaf1f8 !important;
 }
 
 .table-container th {
-    color: #000000 !important;
+    color: #344b63 !important;
     font-weight: 700;
 }
 
@@ -1027,39 +1025,39 @@ overflow-y: auto;
 }
 
 .table-container tbody tr:hover {
-    background: #1f1a07 !important;
+    background: #f1f5f9 !important;
 }
 
 /* Fond des cellules */
 .table-container td {
-    color: #f3e9c6 !important;
-    border-top: 1px solid #3a3010 !important;
+    color: #475569 !important;
+    border-top: 1px solid #e8edf2 !important;
 }
 
 /* Badges bleu et rose */
 .badge-homme {
-    background: #d4af37 !important;
-    color: #000000 !important;
+    background: #e0edff !important;
+    color: #2563a6 !important;
 }
 
 .badge-femme {
-    background: #000000 !important;
-    color: #d4af37 !important;
+    background: #fce7f3 !important;
+    color: #be185d !important;
 }
 
 .badge-fonction {
-    background: #000000 !important;
-    color: #d4af37 !important;
+    background: #eef2f7 !important;
+    color: #475569 !important;
     padding: 4px 7px !important;
 }
 
 /* Boutons d'action */
 .btn-modifier {
-    background: #d4af37 !important;
+    background: #3b82f6 !important;
 }
 
 .btn-modifier:hover {
-    background: #b8921f !important;
+    background: #2563eb !important;
 }
 
 .btn-supprimer {
@@ -1068,22 +1066,21 @@ overflow-y: auto;
 
 /* Recherche */
 .recherche-membres input {
-    color: #f3e9c6 !important;
-    background: #000000 !important;
-    border: 1px solid #d4af37 !important;
+    background: #f8fafc !important;
+    border: 1px solid #dbe3ec !important;
     border-radius: 7px !important;
 }
 
 .recherche-membres input:focus {
-    border-color: #d4af37 !important;
+    border-color: #6095d5 !important;
     box-shadow: 0 0 0 3px rgba(59,130,246,.10) !important;
 }
 
 /* Pagination */
 .page-btn {
-    background: #d4af37 !important;
-    color: #000000 !important;
-    border-color: #d4af37 !important;
+    background: #edf3fa !important;
+    color: #315d8b !important;
+    border-color: #d9e3ef !important;
 }
 
 .page-numero {
@@ -1093,7 +1090,7 @@ overflow-y: auto;
 .table-container {
     width: 100%;
     overflow-x: auto;
-    background: #000000;
+    background: #ffffff;
 }
 
 .table-container table {
@@ -1104,11 +1101,11 @@ overflow-y: auto;
 }
 
 .table-container thead {
-    background: #d4af37 !important;
+    background: #f1f5f9 !important;
 }
 
 .table-container th {
-    color: #000000 !important;
+    color: #1e293b !important;
     font-size: 14px !important;
     font-weight: 600;
     padding: 13px 10px !important;
@@ -1117,27 +1114,27 @@ overflow-y: auto;
 }
 
 .table-container td {
-    color: #f3e9c6 !important;
+    color: #334155 !important;
     font-size: 14px !important;
     padding: 12px 10px !important;
-    border-bottom: 1px solid #3a3010 !important;
+    border-bottom: 1px solid #e2e8f0 !important;
     line-height: 1.5;
 }
 
 .table-container tbody tr {
-    background: #000000 !important;
+    background: #ffffff !important;
 }
 
 .table-container tbody tr:hover {
-    background: #1f1a07 !important;
+    background: #f8fafc !important;
 }
 
 /* Badges discrets */
 .badge-homme,
 .badge-femme,
 .badge-fonction {
-    background: #000000 !important;
-    color: #d4af37 !important;
+    background: #f1f5f9 !important;
+    color: #334155 !important;
     padding: 5px 9px !important;
     border-radius: 5px;
     font-size: 12px !important;
@@ -1145,8 +1142,8 @@ overflow-y: auto;
 
 /* Boutons d'action */
 .btn-modifier {
-    background: #d4af37 !important;
-    color: #000000 !important;
+    background: #2563eb !important;
+    color: white !important;
 }
 
 .btn-supprimer {
@@ -1190,33 +1187,33 @@ overflow-y: auto;
 }/* En-tête sobre, sans vert */
 .table-container thead,
 .table-container thead tr {
-    background: #d4af37 !important;
+    background: #eef2f7 !important;
 }
 
 .table-container th {
-    background: #d4af37 !important;
-    color: #000000 !important;
+    background: #eef2f7 !important;
+    color: #334155 !important;
     font-size: 13px !important;
     font-weight: 700 !important;
     padding: 15px 12px !important;
-    border-bottom: 1px solid #d4af37 !important;
+    border-bottom: 1px solid #dbe3ec !important;
 }
 
 /* Corps de la liste */
 .table-container tbody tr {
-    background: #000000 !important;
+    background: #ffffff !important;
 }
 
 .table-container tbody tr:hover {
-    background: #1f1a07 !important;
+    background: #f8fafc !important;
 }
 
 .table-container td {
-    color: #f3e9c6 !important;
+    color: #334155 !important;
     font-size: 13px !important;
     font-weight: 600 !important;
     padding: 14px 12px !important;
-    border-bottom: 1px solid #3a3010 !important;
+    border-bottom: 1px solid #e8edf2 !important;
 }
 /* Dimensions du tableau des membres */
 .liste-membres .table-container {
@@ -1266,22 +1263,22 @@ overflow-y: auto;
 
 .liste-membres th,
 .liste-membres td {
-    border: 1px solid #3a3010;
+    border: 1px solid #cbd5ce;
     padding: 14px;
     text-align: left;
 }
 
 .liste-membres thead th {
-    background: #d4af37;
-    color: #000000;
+    background: #176b3a;
+    color: white;
 }
 
 .liste-membres tbody tr:nth-child(even) {
-    background: #0d0d0d;
+    background: #f1f5f2;
 }
 
 .liste-membres tbody tr:hover {
-    background: #1f1a07;
+    background: #e2eee5;
 }
 .liste-membres {
     margin-left: 0;
@@ -1293,4 +1290,83 @@ overflow-y: auto;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
+}
+
+/* =====================================
+   THEME NOIR & OR
+   (a garder tout en bas du fichier)
+===================================== */
+
+/* Fond noir */
+body {
+    background: #000000;
+    color: #f3e9c6;
+}
+
+/* Bande verticale (menu lateral) doree */
+.sidebar {
+    background: #d4af37;
+    color: #1a1400;
+    box-shadow: 4px 0 18px rgba(212, 175, 55, 0.25);
+}
+
+.brand h2 {
+    color: #1a1400;
+}
+
+.brand p {
+    color: #4d3c07;
+}
+
+.brand-logo {
+    background: #000000;
+    color: #d4af37;
+}
+
+.sidebar-nav .nav-link {
+    color: #2b2100;
+    font-weight: 600;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+    background: #000000;
+    color: #d4af37;
+}
+
+.sidebar-footer {
+    color: #4d3c07;
+}
+
+/* Textes poses directement sur le fond noir */
+.topbar {
+    border-bottom-color: #3a3010;
+}
+
+.topbar h1,
+.section-heading h2,
+.liste-membres h2,
+h1 {
+    color: #f5d76e;
+}
+
+.topbar-label,
+.eyebrow {
+    color: #d4af37;
+}
+
+.section-description,
+.subtitle {
+    color: #b8ab7a;
+}
+
+/* Les cartes restent blanches : on garde un texte fonce dedans */
+.container,
+.stat-card,
+.form-card,
+.content-card,
+.graphique-container,
+.stats-fonctions,
+.topbar-badge {
+    color: #26372d;
 }
