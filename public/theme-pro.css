@@ -740,15 +740,16 @@ body .rp-activite small { color: var(--gris); }
    MODE SOMBRE (automatique : suit le réglage de l'appareil)
    Les documents imprimés (procès-verbaux, rapports) restent clairs.
    ===================================================== */
-:root { color-scheme: light dark; }
+:root { color-scheme: dark; }
 
-@media (prefers-color-scheme: dark) {
+/* ===== THÈME NOIR ET OR (toujours actif) ===== */
+
     :root {
         --fond:  #0d131c;
         --carte: #172130;
         --bord:  #2b3b50;
-        --texte: #e5ecf4;
-        --gris:  #9db0c4;
+        --texte: #f3eee0;
+        --gris:  #a89f88;
         --c-50:  #15243d;
         --c-100: #1f3559;
         --ombre-s: 0 1px 2px rgba(0, 0, 0, .45);
@@ -759,10 +760,10 @@ body .rp-activite small { color: var(--gris); }
 
     /* Titres et textes qui étaient en bleu foncé */
     h1, h2, h3, h4, body .topbar h1, body .section-heading h2, body .stat-card p,
-    body .content-card h3, body .form-card h3 { color: #e5ecf4; }
+    body .content-card h3, body .form-card h3 { color: #f3eee0; }
     body .topbar-badge, body .pt-go, body .pt-badge, body .pt-entete strong,
-    body .eyebrow, body .topbar-label { color: #93c5fd; }
-    body .main-content label { color: #cbd7e6; }
+    body .eyebrow, body .topbar-label { color: #f0cf68; }
+    body .main-content label { color: #d9cfb2; }
     body .section-description, body .stat-caption, body small { color: var(--gris); }
 
     /* Cartes et blocs */
@@ -773,28 +774,28 @@ body .rp-activite small { color: var(--gris); }
         border-color: var(--bord);
         color: var(--texte);
     }
-    body .acces-role { background: #131d2b; }
-    body .form-card-icon { background: var(--c-100); color: #93c5fd; }
+    body .acces-role { background: #121109; }
+    body .form-card-icon { background: var(--c-100); color: #f0cf68; }
 
     /* Champs de formulaire */
     body .main-content input, body .main-content select, body .main-content textarea,
     body .fiche input, body .fiche select, body .formulaire-pro input, body .formulaire-pro select,
     body .recherche-membres input, input, select, textarea {
-        background: #0f1722 !important;
+        background: #0f0e0c !important;
         color: var(--texte);
-        border-color: #364a63;
+        border-color: #3a3322;
     }
-    ::placeholder { color: #6f849c; opacity: 1; }
+    ::placeholder { color: #7d745e; opacity: 1; }
     body .main-content input:focus, body .main-content select:focus, body .main-content textarea:focus {
-        border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(96, 165, 250, .25);
+        border-color: #d4a62a; box-shadow: 0 0 0 3px rgba(212, 166, 42, .28);
     }
 
     /* Boutons */
     body .main-content button, body .fiche button, body .main-content .secondary-button,
     body .form-actions-pro .secondary-button {
-        background: #1d2a3b; color: #cfe0f5; border-color: #364a63;
+        background: #1b1a16; color: #f0d078; border-color: #3a3322;
     }
-    body .main-content button:hover, body .fiche button:hover { background: var(--c-50); border-color: #60a5fa; }
+    body .main-content button:hover, body .fiche button:hover { background: var(--c-50); border-color: #d4a62a; }
     body .main-content .primary-button, body .main-content .btn-primary, body .main-content .export-button,
     body .main-content button[type="submit"], body .fiche button.primary-button {
         background: var(--c-700); border-color: var(--c-700); color: #fff;
@@ -816,26 +817,26 @@ body .rp-activite small { color: var(--gris); }
     body .table-container, body .table-container table, body table { background: var(--carte) !important; color: var(--texte); }
     body .table-container thead, body .table-container thead tr, body .table-container th,
     body .table-container thead th, body .content-card table th {
-        background: #1f2c3f !important; color: #c7d4e3 !important; border-color: var(--bord);
+        background: #1d1a10 !important; color: #f0d078 !important; border-color: var(--bord);
     }
     body .table-container tbody tr, tbody tr:nth-child(even), body .liste-membres tbody tr:nth-child(even) {
         background: var(--carte) !important;
     }
     body .table-container tbody td, body .content-card table td { border-bottom-color: var(--bord); color: var(--texte); }
-    body .table-container tbody tr:hover, body .liste-membres tbody tr:hover { background: #1c2c44 !important; }
-    body .cr-feuille tfoot td { background: #1f2c3f; }
-    body .badge-homme { background: #172a4a !important; color: #93c5fd !important; }
+    body .table-container tbody tr:hover, body .liste-membres tbody tr:hover { background: #241f0e !important; }
+    body .cr-feuille tfoot td { background: #1d1a10; }
+    body .badge-homme { background: #1d1a10 !important; color: #f0cf68 !important; }
     body .badge-femme { background: #3b1a33 !important; color: #f9a8d4 !important; }
-    body .badge-fonction, body .page-btn { background: #1f2c3f !important; color: #c7d4e3 !important; }
+    body .badge-fonction, body .page-btn { background: #1d1a10 !important; color: #f0d078 !important; }
     body .badge-inactif { background: #3a1618; color: #fca5a5; border-color: #7f2d2d; }
 
     /* Pointage : Présent | Absent */
-    body .pt-choix, body .pt-opt + .pt-opt span { border-color: #364a63; }
-    body .pt-opt span { background: #1d2a3b; color: #9db0c4; }
+    body .pt-choix, body .pt-opt + .pt-opt span { border-color: #3a3322; }
+    body .pt-opt span { background: #1b1a16; color: #a89f88; }
     body .pt-opt-present input:checked + span { background: #16a34a; color: #fff; }
     body .pt-opt-absent input:checked + span { background: #dc2626; color: #fff; }
     body .pt-hors-ligne { background: #3b2412; color: #fdba74; border-color: #7c4a1d; }
-    body .main-content button.pt-activite { background: #1d2a3b; color: var(--texte); }
+    body .main-content button.pt-activite { background: #1b1a16; color: var(--texte); }
     body .main-content button.pt-activite.cr-actif, body .main-content .cr-onglet.cr-actif {
         background: var(--c-700); border-color: var(--c-700); color: #fff;
     }
@@ -843,23 +844,145 @@ body .rp-activite small { color: var(--gris); }
     /* Fiche du membre et menu du profil */
     body .fiche { background: var(--carte); color: var(--texte); }
     body .fiche-ligne { border-bottom-color: var(--bord); }
-    body .fiche-ligne em { color: #7d90a6; }
+    body .fiche-ligne em { color: #8b8268; }
     body .profil-liste { background: var(--carte); box-shadow: 0 10px 30px rgba(0, 0, 0, .6); }
     body .profil-liste #bouton-deconnexion { color: #fca5a5; }
     body .profil-liste #bouton-deconnexion:hover { background: #3a1618; }
     body .fiche-fond { background: rgba(0, 0, 0, .7); }
 
     /* Menu mobile */
-    body .bouton-menu { background: var(--carte); color: #cfe0f5; border-color: var(--bord); }
+    body .bouton-menu { background: var(--carte); color: #f0d078; border-color: var(--bord); }
 
-    * { scrollbar-color: #3a4b61 transparent; }
+    * { scrollbar-color: #5a4a1f transparent; }
+
+
+/* ===== PALETTE NOIR ET OR ===== */
+:root {
+    color-scheme: dark;
+    --fond:  #0a0a0a;
+    --carte: #151412;
+    --bord:  #2f2a1c;
+    --texte: #f3eee0;
+    --gris:  #a89f88;
+    --or-clair: #f3d77a;
+    --or:       #d4a62a;
+    --or-fonce: #a07a14;
+    --c-900: #7a5a10;
+    --c-800: #9a7314;
+    --c-700: #d4a62a;
+    --c-600: #e2b83f;
+    --c-500: #f0c850;
+    --c-accent: #f6dc86;
+    --c-100: #2a2210;
+    --c-50:  #1b1608;
+    --ombre-s: 0 1px 2px rgba(0, 0, 0, .6);
+    --ombre-m: 0 6px 18px rgba(0, 0, 0, .65);
 }
+
+html, body, body .app-layout, body .main-content { background: var(--fond) !important; color: var(--texte); }
+
+/* Titres en or clair */
+h1, h2, h3, h4, body .topbar h1, body .section-heading h2, body .content-card h3, body .form-card h3 { color: #f3d77a; }
+body .stat-card p { color: #f6e7b0; }
+
+/* ----- Bande verticale dorée ----- */
+body .sidebar {
+    background: linear-gradient(180deg, #f2d26e 0%, #d4a62a 48%, #b98a18 100%);
+    border-right: 1px solid #7a5a10;
+    box-shadow: 4px 0 18px rgba(0, 0, 0, .55);
+}
+body .sidebar .brand { border-bottom: 1px solid rgba(0, 0, 0, .28); }
+body .sidebar .brand h2 { color: #161002; }
+body .sidebar .brand p { color: rgba(22, 16, 2, .72); }
+body .sidebar .brand-logo { background: #0a0a0a; color: #f3d77a; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
+body .sidebar-nav .nav-link { color: rgba(22, 16, 2, .9); font-weight: 600; }
+body .sidebar-nav .nav-link:hover { background: rgba(0, 0, 0, .14); color: #000; }
+body .sidebar-nav .nav-link.active {
+    background: #0a0a0a; color: #f3d77a; box-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+}
+body .sidebar .nav-icon { opacity: 1; }
+body .sidebar-footer { color: rgba(22, 16, 2, .85); }
+body .sidebar .status-dot { background: #0a0a0a; box-shadow: 0 0 0 3px rgba(0, 0, 0, .22); }
+body .sous-menu { border-left-color: rgba(0, 0, 0, .35); }
+body .sous-lien { color: rgba(22, 16, 2, .85); }
+body .sous-lien small { color: rgba(22, 16, 2, .6); }
+body .sous-lien:hover { background: rgba(0, 0, 0, .14); color: #000; }
+body .profil-bouton { background: rgba(0, 0, 0, .14); border-color: rgba(0, 0, 0, .32); color: #161002; }
+body .profil-bouton:hover { background: rgba(0, 0, 0, .24); }
+body .profil-avatar { background: #0a0a0a; color: #f3d77a; }
+body .profil-texte small { color: rgba(22, 16, 2, .72); }
+body #bouton-installer { background: rgba(0, 0, 0, .16); border-color: rgba(0, 0, 0, .4); color: #161002; }
+body #bouton-installer:hover { background: rgba(0, 0, 0, .26); }
+body .profil-liste { background: #151412; border: 1px solid #3a3322; }
+
+/* ----- Boutons principaux dorés ----- */
+body .main-content .primary-button, body .main-content .btn-primary, body .main-content .export-button,
+body .main-content button[type="submit"], body .fiche button.primary-button {
+    background: linear-gradient(180deg, #e9c350, #c99a1f);
+    border-color: #a87a12; color: #111; font-weight: 700;
+}
+body .main-content .primary-button:hover, body .main-content .btn-primary:hover,
+body .main-content .export-button:hover, body .main-content button[type="submit"]:hover {
+    background: linear-gradient(180deg, #f3d77a, #d4a62a); border-color: #d4a62a;
+}
+body .main-content .cr-onglet.cr-actif, body .main-content button.pt-activite.cr-actif {
+    background: #d4a62a; border-color: #d4a62a; color: #111;
+}
+body .main-content button.pt-activite.cr-actif small, body .main-content button.pt-activite.cr-actif .pt-go { color: #111; }
+body .main-content button.pt-activite:hover { border-color: #d4a62a; }
+body .main-content input:focus, body .main-content select:focus, body .main-content textarea:focus {
+    border-color: #d4a62a; box-shadow: 0 0 0 3px rgba(212, 166, 42, .28);
+}
+body .pt-opt input:focus-visible + span { outline-color: rgba(212, 166, 42, .6); }
+
+/* ----- Fiche du membre, bandeaux, petits éléments ----- */
+body .fiche-entete { background: linear-gradient(135deg, #14100a, #3b2d0a); border-bottom: 1px solid #5a4a1f; }
+body .fiche-entete h2 { color: #f3d77a; }
+body .fiche-avatar { background: #d4a62a; color: #0a0a0a; }
+body .pt-badge { background: #2a2210; color: #f3d77a; }
+body .topbar-badge { background: #1b1608; border-color: #3a3322; color: #f3d77a; }
+body .form-card-icon { background: #2a2210; color: #f3d77a; }
+body #bandeau-hors-ligne { background: #d4a62a; color: #111; }
+body #bandeau-hors-ligne.hors-ligne { background: #9a3412; color: #fff; }
+body .bouton-menu { background: #d4a62a; color: #111; border-color: #a87a12; }
+
+/* Lisibilité des tableaux et des listes */
+body .table-container td, body .table-container td strong, body .table-container td span,
+body .content-card table td, body .content-card table td strong, body .ligne-membre td,
+body .liste-membres td, body table td { color: #f3eee0 !important; }
+body .table-container th, body .table-container td, body .content-card table th, body .content-card table td,
+body table th, body table td { border-color: #2f2a1c !important; }
+body .table-container tbody tr td { background: transparent !important; }
+body .table-container tbody tr:hover td { background: #241f0e !important; }
+body .table-container tbody tr:nth-child(even) td { background: transparent !important; }
+
+/* Boutons à leur taille naturelle (sur ordinateur et tablette) */
+@media (min-width: 601px) {
+    body .main-content button { width: auto; }
+    body .section-heading > button, body .section-heading > div > button { width: auto; }
+}
+body .table-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+body .recherche-membres { flex: 1 1 320px; }
+body .recherche-membres input, body .recherche-membres input[type="search"] {
+    width: 100%; max-width: 520px; border-color: #3a3322 !important; background: #0f0e0c !important; color: #f3eee0;
+}
+body .stat-card.stat-total { border-left-color: #d4a62a; }
+
+/* Fiche du membre : boutons côte à côte, fond du menu mobile */
+@media (min-width: 601px) {
+    body .fiche button { width: auto; }
+}
+body .fiche-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+body .menu-fond { background: rgba(0, 0, 0, .7); }
+
+/* Détails */
+body .graphique-container h3, body .stats-fonctions h3, body .chart-description { color: #f3d77a; }
+body .chart-description { color: #a89f88; }
+body .status-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+body .topbar-badge .status-dot { background: #d4a62a; box-shadow: 0 0 0 3px rgba(212, 166, 42, .25); }
+
 
 @media print {
     :root { color-scheme: light; }
     html, body, body .main-content { background: #fff !important; color: #111 !important; }
-}
-
-body {
-    background: red !important;
 }

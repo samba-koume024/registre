@@ -162,7 +162,7 @@
         const table = zone().querySelector(".cr-feuille");
         if (!table) return;
         const colorer = (cellule, valeur) => {
-            cellule.style.color = valeur !== null && valeur < 10 ? "#b42318" : "";
+            cellule.style.color = valeur !== null && valeur < 10 ? "#f87171" : "";
         };
         const moyennesEleves = [];
 
