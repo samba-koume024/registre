@@ -859,3 +859,7 @@ body .rp-activite small { color: var(--gris); }
     :root { color-scheme: light; }
     html, body, body .main-content { background: #fff !important; color: #111 !important; }
 }
+
+body {
+    background: red !important;
+}
