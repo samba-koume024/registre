@@ -1498,3 +1498,35 @@ body {
     background: #000000 !important;
     color: #D4AF37 !important;
 }
+
+/* =================================
+   CORRECTION FOND NOIR COMPLET
+================================= */
+
+/* Toute la zone principale */
+html,
+body,
+.app-layout,
+.main-content {
+    background: #000000 !important;
+}
+
+/* Bande latérale dorée */
+.sidebar {
+    background: #D4AF37 !important;
+}
+
+/* Espaces des sections */
+.page-section,
+.dashboard,
+.liste-membres {
+    background: transparent !important;
+}
+
+/* Titres sur fond noir */
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content .section-description {
+    color: #D4AF37 !important;
+}
