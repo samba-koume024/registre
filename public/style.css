@@ -1562,3 +1562,66 @@ textarea {
     background: #ffffff !important;
     color: #000000 !important;
 }
+
+/* =====================================
+   TABLEAUX ET BOUTONS NOIR & OR
+===================================== */
+
+/* TABLEAUX */
+.table-container table {
+    background: #D4AF37 !important;
+    border-collapse: collapse;
+}
+
+.table-container thead,
+.table-container thead tr,
+.table-container th {
+    background: #D4AF37 !important;
+    color: #000000 !important;
+    border: 1px solid #A88419 !important;
+}
+
+.table-container td {
+    background: #D4AF37 !important;
+    color: #000000 !important;
+    border: 1px solid #A88419 !important;
+}
+
+.table-container tbody tr:hover td {
+    background: #E5C65A !important;
+}
+
+/* BOUTONS */
+button,
+.btn-action,
+.btn-modifier,
+.btn-supprimer,
+.page-btn,
+#exporter-excel {
+    background: #D4AF37 !important;
+    color: #000000 !important;
+    border: 1px solid #A88419 !important;
+}
+
+/* Survol des boutons */
+button:hover,
+.btn-action:hover,
+#exporter-excel:hover {
+    background: #E5C65A !important;
+    color: #000000 !important;
+}
+
+/* Boutons désactivés */
+button:disabled,
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Badges dans les tableaux */
+.badge-homme,
+.badge-femme,
+.badge-fonction {
+    background: #000000 !important;
+    color: #D4AF37 !important;
+}
