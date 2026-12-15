@@ -1466,3 +1466,35 @@ select {
     background: #ffffff;
     color: #26372d;
 }
+
+/* TEST FORCE NOIR ET OR */
+
+html,
+body {
+    background: #000000 !important;
+    background-color: #000000 !important;
+}
+
+.app-layout,
+.main-content {
+    background: #000000 !important;
+}
+
+.sidebar {
+    background: #D4AF37 !important;
+    background-color: #D4AF37 !important;
+    color: #000000 !important;
+}
+
+.sidebar .brand h2,
+.sidebar .brand p,
+.sidebar .sidebar-footer,
+.sidebar .nav-link {
+    color: #000000 !important;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: #000000 !important;
+    color: #D4AF37 !important;
+}
