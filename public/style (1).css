@@ -1294,79 +1294,146 @@ overflow-y: auto;
 
 /* =====================================
    THEME NOIR & OR
+   blanc -> noir  |  bleu -> or
    (a garder tout en bas du fichier)
 ===================================== */
 
-/* Fond noir */
+/* ---------- Fond general ---------- */
 body {
     background: #000000;
     color: #f3e9c6;
 }
 
-/* Bande verticale (menu lateral) doree */
+/* ---------- Bande verticale doree ---------- */
 .sidebar {
     background: #d4af37;
     color: #1a1400;
     box-shadow: 4px 0 18px rgba(212, 175, 55, 0.25);
 }
-
-.brand h2 {
-    color: #1a1400;
-}
-
-.brand p {
-    color: #4d3c07;
-}
-
-.brand-logo {
-    background: #000000;
-    color: #d4af37;
-}
-
-.sidebar-nav .nav-link {
-    color: #2b2100;
-    font-weight: 600;
-}
-
+.brand h2 { color: #1a1400; }
+.brand p { color: #4d3c07; }
+.brand-logo { background: #000000; color: #d4af37; }
+.sidebar-nav .nav-link { color: #2b2100; font-weight: 600; }
 .sidebar-nav .nav-link:hover,
-.sidebar-nav .nav-link.active {
-    background: #000000;
-    color: #d4af37;
-}
+.sidebar-nav .nav-link.active { background: #000000; color: #d4af37; }
+.sidebar-footer { color: #4d3c07; }
 
-.sidebar-footer {
-    color: #4d3c07;
-}
-
-/* Textes poses directement sur le fond noir */
-.topbar {
-    border-bottom-color: #3a3010;
-}
-
+/* ---------- Textes sur fond noir ---------- */
+.topbar { border-bottom-color: #3a3010; }
 .topbar h1,
 .section-heading h2,
 .liste-membres h2,
-h1 {
-    color: #f5d76e;
-}
-
+h1 { color: #f5d76e; }
 .topbar-label,
-.eyebrow {
-    color: #d4af37;
-}
-
+.eyebrow { color: #d4af37; }
 .section-description,
-.subtitle {
-    color: #b8ab7a;
-}
+.subtitle,
+.pagination-info { color: #b8ab7a; }
 
-/* Les cartes restent blanches : on garde un texte fonce dedans */
+/* ---------- Cartes : blanc -> noir ---------- */
 .container,
 .stat-card,
 .form-card,
+.liste-membres .content-card,
 .content-card,
 .graphique-container,
 .stats-fonctions,
 .topbar-badge {
-    color: #26372d;
+    background: #0b0b0b;
+    color: #f3e9c6;
+    border: 1px solid #3a3010;
+    box-shadow: 0 4px 18px rgba(212, 175, 55, 0.08);
 }
+
+.stat-card h3,
+.graphique-container h3 { color: #d9cfa0; }
+.form-card-heading { border-bottom-color: #3a3010; }
+.form-card-heading h3 { color: #f5d76e; }
+.form-card-icon { background: #1a1604; color: #d4af37; }
+.formulaire-pro .form-group label { color: #e8dcae; }
+
+/* ---------- Champs de saisie : blanc -> noir, focus bleu -> or ---------- */
+input,
+select,
+.formulaire-pro input,
+.formulaire-pro select,
+.recherche-membres input {
+    background: #000000 !important;
+    color: #f3e9c6 !important;
+    border: 1px solid #4a3f14 !important;
+}
+input::placeholder { color: #8f8660; }
+
+input:focus,
+select:focus,
+.formulaire-pro input:focus,
+.formulaire-pro select:focus,
+.recherche-membres input:focus {
+    background: #000000 !important;
+    border-color: #d4af37 !important;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.20) !important;
+}
+
+/* ---------- Bouton secondaire ---------- */
+.form-actions-pro .secondary-button {
+    background: #000000;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+}
+.form-actions-pro .secondary-button:hover { background: #1a1604; }
+
+/* ---------- Tableau : blanc -> noir, en-tete bleu -> or ---------- */
+.table-container {
+    background: #000000;
+    border: 1px solid #3a3010;
+}
+table,
+.table-container table { background: #000000; }
+
+.table-container thead,
+.table-container thead tr,
+.table-container th,
+.liste-membres thead th {
+    background: #d4af37 !important;
+    color: #000000 !important;
+    border-color: #b8921f !important;
+}
+
+.table-container tbody tr,
+.liste-membres tbody tr { background: #000000 !important; }
+
+.table-container tbody tr:nth-child(even) { background: #0d0d0d !important; }
+
+.table-container tbody tr:hover { background: #1f1a07 !important; }
+
+.table-container td {
+    color: #f3e9c6 !important;
+    border-color: #2a2410 !important;
+}
+
+/* ---------- Badges : bleu -> or ---------- */
+.badge-homme {
+    background: #d4af37 !important;
+    color: #000000 !important;
+}
+.badge-femme,
+.badge-fonction {
+    background: #000000 !important;
+    color: #d4af37 !important;
+    border: 1px solid #d4af37;
+}
+
+/* ---------- Bouton Modifier : bleu -> or ---------- */
+.btn-modifier {
+    background: #d4af37 !important;
+    color: #000000 !important;
+}
+.btn-modifier:hover { background: #b8921f !important; }
+
+/* ---------- Pagination : bleu -> or ---------- */
+.page-btn {
+    background: #d4af37 !important;
+    color: #000000 !important;
+    border-color: #d4af37 !important;
+}
+.page-numero { color: #d4af37 !important; }
