@@ -1291,3 +1291,82 @@ overflow-y: auto;
     max-width: 100%;
     box-sizing: border-box;
 }
+
+/* =====================================
+   THEME NOIR & OR
+   (a garder tout en bas du fichier)
+===================================== */
+
+/* Fond noir */
+body {
+    background: #000000;
+    color: #f3e9c6;
+}
+
+/* Bande verticale (menu lateral) doree */
+.sidebar {
+    background: #d4af37;
+    color: #1a1400;
+    box-shadow: 4px 0 18px rgba(212, 175, 55, 0.25);
+}
+
+.brand h2 {
+    color: #1a1400;
+}
+
+.brand p {
+    color: #4d3c07;
+}
+
+.brand-logo {
+    background: #000000;
+    color: #d4af37;
+}
+
+.sidebar-nav .nav-link {
+    color: #2b2100;
+    font-weight: 600;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+    background: #000000;
+    color: #d4af37;
+}
+
+.sidebar-footer {
+    color: #4d3c07;
+}
+
+/* Textes poses directement sur le fond noir */
+.topbar {
+    border-bottom-color: #3a3010;
+}
+
+.topbar h1,
+.section-heading h2,
+.liste-membres h2,
+h1 {
+    color: #f5d76e;
+}
+
+.topbar-label,
+.eyebrow {
+    color: #d4af37;
+}
+
+.section-description,
+.subtitle {
+    color: #b8ab7a;
+}
+
+/* Les cartes restent blanches : on garde un texte fonce dedans */
+.container,
+.stat-card,
+.form-card,
+.content-card,
+.graphique-container,
+.stats-fonctions,
+.topbar-badge {
+    color: #26372d;
+}
