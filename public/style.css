@@ -1370,3 +1370,99 @@ h1 {
 .topbar-badge {
     color: #26372d;
 }
+
+/* =====================================
+   THEME NOIR & OR
+===================================== */
+
+/* Fond principal noir */
+body {
+    background: #000000 !important;
+    color: #f3e9c6;
+}
+
+/* Bande latérale dorée */
+.sidebar {
+    background: #D4AF37 !important;
+    color: #000000;
+    box-shadow: 4px 0 18px rgba(212, 175, 55, 0.25);
+}
+
+/* Logo */
+.brand-logo {
+    background: #000000;
+    color: #D4AF37;
+}
+
+.brand h2 {
+    color: #000000;
+}
+
+.brand p,
+.sidebar-footer {
+    color: #3b2d00;
+}
+
+/* Liens du menu */
+.sidebar-nav .nav-link {
+    color: #000000;
+    font-weight: 600;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+    background: #000000;
+    color: #D4AF37;
+}
+
+/* En-tête */
+.topbar {
+    border-bottom-color: #3a3010;
+}
+
+.topbar h1,
+.section-heading h2,
+.liste-membres h2,
+h1 {
+    color: #D4AF37;
+}
+
+.topbar-label,
+.eyebrow {
+    color: #D4AF37;
+}
+
+/* Textes sur fond noir */
+.section-description,
+.subtitle {
+    color: #c9b878;
+}
+
+/* Cartes : conserver le fond blanc */
+.container,
+.stat-card,
+.form-card,
+.content-card,
+.graphique-container,
+.stats-fonctions,
+.topbar-badge {
+    background: #ffffff;
+    color: #26372d;
+}
+
+/* Boutons principaux */
+button {
+    background: #D4AF37;
+    color: #000000;
+}
+
+button:hover {
+    background: #b89625;
+}
+
+/* Champs de formulaire */
+input,
+select {
+    background: #ffffff;
+    color: #26372d;
+}
