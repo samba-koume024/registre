@@ -986,3 +986,111 @@ body .topbar-badge .status-dot { background: #d4a62a; box-shadow: 0 0 0 3px rgba
     :root { color-scheme: light; }
     html, body, body .main-content { background: #fff !important; color: #111 !important; }
 }
+
+
+:root {
+  /* Couleurs principales */
+  --primary: #123B63;
+  --primary-hover: #1E4F80;
+  --secondary: #2563EB;
+  --accent: #60A5FA;
+  --primary-light: #EFF6FF;
+
+  /* Arrière-plans */
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+
+  /* Textes */
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+
+  /* Bordures */
+  --border: #E2E8F0;
+
+  /* États */
+  --success: #16A34A;
+  --warning: #F59E0B;
+  --danger: #DC2626;
+  --info: #2563EB;
+
+  /* Dimensions */
+  --radius: 12px;
+  --radius-button: 8px;
+}
+
+/* Style général */
+body {
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* Cartes */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* Boutons */
+.btn-primary {
+  background: var(--secondary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-button);
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+/* Champs */
+input, select, textarea {
+  background: white;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Navigation */
+.sidebar {
+  background: var(--primary);
+  color: white;
+}
+
+.sidebar .active {
+  background: var(--secondary);
+}
+
+/* Tableaux */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th {
+  background: var(--primary-light);
+  color: var(--primary);
+  text-align: left;
+  padding: 12px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
