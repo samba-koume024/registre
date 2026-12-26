@@ -1,6 +1,6 @@
-// Couleurs des graphiques : thème noir et or
+// Couleurs des graphiques (palette bleu marine / bleu vif)
 (function () {
     if (typeof Chart === "undefined") return;
-    Chart.defaults.color = "#d9cfb2";
-    Chart.defaults.borderColor = "rgba(212, 166, 42, 0.22)";
+    Chart.defaults.color = "#64748B";
+    Chart.defaults.borderColor = "rgba(15, 23, 42, 0.08)";
 })();

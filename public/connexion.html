@@ -7,7 +7,7 @@
   <title>Connexion - Registre Fogny</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#123B63">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Registre">
@@ -132,38 +132,36 @@
       text-align: center;
     }
   </style>
-  <style id="theme-noir-or">
-    /* Page de connexion : même thème noir et or que l'application */
-    html, body { background: #0a0a0a !important; color: #f3eee0; }
-    .connexion-page { background: #0a0a0a !important; }
+  <style id="theme-bleu">
+    /* Page de connexion : mêmes couleurs que l'application (bleu marine / bleu vif) */
+    html, body, .connexion-page { background: #F8FAFC !important; color: #1E293B; }
     .connexion-card {
-      background: #151412 !important; border: 1px solid #3a3322 !important;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, .7) !important; color: #f3eee0;
+      background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-radius: 12px !important;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, .08) !important; color: #1E293B;
     }
-    .connexion-card h1 { color: #f3d77a !important; }
-    .connexion-card .description { color: #a89f88 !important; }
-    .connexion-card label { color: #e9dfbf !important; }
+    .connexion-card h1 { color: #123B63 !important; }
+    .connexion-card .description { color: #64748B !important; }
+    .connexion-card label { color: #1E293B !important; }
     .connexion-card input {
-      background: #0f0e0c !important; color: #f3eee0 !important; border: 1px solid #3a3322 !important;
+      background: #FFFFFF !important; color: #1E293B !important; border: 1px solid #E2E8F0 !important; border-radius: 8px !important;
     }
-    .connexion-card input::placeholder { color: #7d745e; }
     .connexion-card input:focus {
-      border-color: #d4a62a !important; box-shadow: 0 0 0 3px rgba(212, 166, 42, .28) !important; outline: none;
+      border-color: #2563EB !important; box-shadow: 0 0 0 3px rgba(37, 99, 235, .12) !important; outline: none;
     }
     .connexion-card button[type="submit"] {
-      background: linear-gradient(180deg, #e9c350, #c99a1f) !important; color: #111 !important;
-      border: 1px solid #a87a12 !important; font-weight: 700;
+      background: #2563EB !important; color: #fff !important; border: none !important;
+      border-radius: 8px !important; font-weight: 600;
     }
-    .connexion-card button[type="submit"]:hover { background: linear-gradient(180deg, #f3d77a, #d4a62a) !important; }
+    .connexion-card button[type="submit"]:hover { background: #1E4F80 !important; }
     .connexion-card .message[class*="erreur"], .connexion-card .message[class*="error"] {
-      background: #3a1618 !important; color: #fca5a5 !important;
+      background: #FEF2F2 !important; color: #DC2626 !important;
     }
     .connexion-card .message[class*="succes"], .connexion-card .message[class*="success"] {
-      background: #12301f !important; color: #86efac !important;
+      background: #F0FDF4 !important; color: #16A34A !important;
     }
-    .connexion-card .liens, .connexion-card .liens span { color: #e9dfbf !important; }
-    .connexion-card .liens a { color: #f3d77a !important; }
-    .connexion-card .note { color: #8b8268 !important; }
+    .connexion-card .liens, .connexion-card .liens span { color: #1E293B !important; }
+    .connexion-card .liens a { color: #2563EB !important; }
+    .connexion-card .note { color: #64748B !important; }
   </style>
 </head>
 

@@ -179,7 +179,7 @@
                                     return `${p.taux} % (${p.absents} absent(s) sur ${p.total})`;
                                 }
                             } },
-                            datalabels: { display: true, align: "top", color: "#fde68a",
+                            datalabels: { display: true, align: "top", color: "#991b1b",
                                 font: { size: 11, weight: "bold" }, formatter: v => v + "%" }
                         }
                     }
