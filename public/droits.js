@@ -39,6 +39,12 @@
             });
             if (!window.DROITS.peut("programme.voir")) interdire(document.getElementById("sous-menu-programme"));
 
+            // Masquer les titres de groupe dont toutes les rubriques sont interdites
+            document.querySelectorAll(".nav-bloc").forEach(bloc => {
+                const visible = [...bloc.querySelectorAll(".nav-link")].some(l => !l.hasAttribute("data-interdit"));
+                if (!visible) interdire(bloc);
+            });
+
             // Si la rubrique ouverte n'est pas autorisée, ouvrir la première qui l'est
             const active = document.querySelector(".nav-link.active");
             if (!active || active.hasAttribute("data-interdit")) {
